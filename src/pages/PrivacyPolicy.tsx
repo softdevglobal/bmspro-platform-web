@@ -18,7 +18,7 @@ const PrivacyPolicy = () => {
               Privacy Policy
             </h1>
             <p className="text-muted-foreground">
-              Last updated: 16 January 2026
+              Last updated: 11 December 2026
             </p>
           </div>
 
