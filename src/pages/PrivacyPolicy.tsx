@@ -18,7 +18,7 @@ const PrivacyPolicy = () => {
               Privacy Policy
             </h1>
             <p className="text-muted-foreground">
-              Last updated: 16 January 2026
+              Last updated: 11 December 2026
             </p>
           </div>
 
@@ -27,13 +27,13 @@ const PrivacyPolicy = () => {
             <section className="mb-10">
               <h2 className="text-2xl font-bold text-foreground mb-4">1. Introduction</h2>
               <p className="text-muted-foreground mb-4">
-                BMS Pro Pty Ltd (ABN 71 608 672 608) ("BMS Pro", "we", "us", or "our") is committed to protecting your privacy in accordance with the Privacy Act 1988 (Cth) and the Australian Privacy Principles (APPs).
+                DGTG Pty Ltd (ABN 71 608 672 608), which operates BMS Pro ("BMS Pro", "we", "us", or "our") is committed to protecting your privacy in accordance with the Privacy Act 1988 (Cth) and the Australian Privacy Principles (APPs).
               </p>
               <p className="text-muted-foreground mb-4">
                 This Privacy Policy explains how we collect, hold, use, and disclose personal information when you use our applications, platform, websites, and services ("Services"), and how you may access or correct your personal information or make a privacy complaint.
               </p>
               <p className="text-muted-foreground">
-                By using our Services or providing personal information to us, you consent to the handling of your information in accordance with this Privacy Policy.
+                This policy explains how we handle personal information. Reading it or using our services does not by itself give consent where consent is required.
               </p>
             </section>
 
@@ -153,6 +153,16 @@ const PrivacyPolicy = () => {
               </p>
             </section>
 
+            <section className="mb-10" id="ai-and-automation">
+              <h2 className="text-2xl font-bold text-foreground mb-4">AI and automated features</h2>
+              <p className="text-muted-foreground mb-4">
+                Features vary by product. For BMS Pro Trade, see the <a href="https://trade.bmspros.com.au/privacy" className="text-primary hover:underline">BMS Pro Trade privacy policy</a> for information about how that product handles customer communications and business records. If you are contacting a business that uses BMS Pro, that business can explain how it uses the service in your dealings with it.
+              </p>
+              <p className="text-muted-foreground">
+                You can use the contact details below to ask whether a feature used your personal information, request a correction or raise a concern about an automated outcome.
+              </p>
+            </section>
+
             {/* Data Quality and Security */}
             <section className="mb-10">
               <h2 className="text-2xl font-bold text-foreground mb-4">8. Data Quality and Security</h2>
@@ -243,7 +253,7 @@ const PrivacyPolicy = () => {
             <section className="mb-10">
               <h2 className="text-2xl font-bold text-foreground mb-4">16. Contact Us</h2>
               <div className="bg-secondary/50 rounded-xl p-6">
-                <p className="text-foreground font-medium mb-2">Privacy Officer, BMS Pro Pty Ltd</p>
+                <p className="text-foreground font-medium mb-2">Privacy contact, DGTG Pty Ltd (BMS Pro)</p>
                 <p className="text-muted-foreground text-sm">
                   Email: <a href="mailto:info@bmspros.com.au" className="text-primary hover:underline">info@bmspros.com.au</a><br />
                   Phone: <a href="tel:0387973795" className="text-primary hover:underline">03 8797 3795</a><br />
