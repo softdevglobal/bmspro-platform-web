@@ -5,6 +5,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
+import { PINK_PLANS } from "@/lib/pinkPlans";
+import { catalogueOfferRange } from "@/lib/structuredData";
 import { PinkPricingSection } from "@/components/pricing/PinkPricingSection";
 import { ScrollPage, ScrollReveal } from "@/components/motion/ScrollReveal";
 import { AnimateBars, AnimateCount, AnimateProgress, AnimateVisual, MarqueeStrip } from "@/components/motion/AnimateVisual";
@@ -125,7 +127,7 @@ const FAQS = [
     items: [
       {
         q: "Can I sign up without booking a demonstration?",
-        a: "Yes. You can create an account and explore BMS Pro Salon through the free trial.",
+        a: "Yes. You can create an account and explore BMS Pro Salon and confirm the trial available for the plan at signup.",
       },
       {
         q: "Do customers automatically control my calendar?",
@@ -242,10 +244,7 @@ const ProductPink = () => {
             "Let customers request appointments online while you manage your services, staff schedules and daily bookings from one place.",
           path: "/products/pink",
           imagePath: "/products/pink/hero.jpg",
-          // From PINK_PLANS monthly: AU$99 … AU$299
-          lowPrice: 99,
-          highPrice: 299,
-          offerCount: 3,
+          ...catalogueOfferRange(PINK_PLANS),
         })}
       />
 
@@ -842,12 +841,12 @@ const ProductPink = () => {
                 onClick={() =>
                   trackCtaClick(
                     "product_salon",
-                    "Start Free Trial",
+                    "View plans & sign up",
                     "https://pink.bmspros.com.au/login"
                   )
                 }
               >
-                Start Free Trial
+                View plans & sign up
                 <ArrowRight className="h-4 w-4" />
               </a>
             </Button>
@@ -1124,12 +1123,12 @@ const ProductPink = () => {
                 onClick={() =>
                   trackCtaClick(
                     "product_salon_footer",
-                    "Start My Free Trial",
+                    "View plans & sign up",
                     "https://pink.bmspros.com.au/login"
                   )
                 }
               >
-                Start My Free Trial
+                View plans & sign up
                 <span className="sr-only"> (opens in a new tab)</span>
               </a>
             </Button>

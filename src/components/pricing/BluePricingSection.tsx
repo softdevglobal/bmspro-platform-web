@@ -87,7 +87,7 @@ const includedItems = [
   {
     icon: CreditCard,
     title: "Plans & billing",
-    body: "AUD via Stripe trials, upgrades, and downgrades when you need them.",
+    body: "AUD subscriptions; check final billing and trial terms at signup.",
   },
   {
     icon: Bell,
@@ -220,14 +220,14 @@ export function BluePricingSection({
               Plans for trades on the tools
             </h2>
             <p className="font-sans text-lg text-muted-foreground">
-              Live packages from BMS Pro Trade AUD via Stripe. Staff limits and trials as published.
+              Current BMS Pro Trade public catalogue. All listed plans renew every 28 days. Confirm final billing and SMS inclusions at signup.
             </p>
           </div>
 
           <div
             className={cn(
               "grid gap-5 lg:gap-6 mx-auto",
-              plans.length === 1 ? "max-w-md md:grid-cols-1" : "max-w-4xl md:grid-cols-2"
+              plans.length === 1 ? "max-w-md md:grid-cols-1" : "max-w-6xl sm:grid-cols-2 lg:grid-cols-3"
             )}
           >
             {plans.map((plan, index) => (
@@ -525,7 +525,7 @@ function PlanCard({ plan, index }: { plan: BluePlan; index: number }) {
           )}
         >
           <Gift className="h-3.5 w-3.5" />
-          {plan.trialDays}-day free trial
+          {plan.trialDays}-day trial
         </div>
       )}
 

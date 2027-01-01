@@ -48,7 +48,7 @@ const includedItems = [
   {
     icon: CreditCard,
     title: "Stripe billing in AUD",
-    body: "Monthly (28-day) or weekly (7-day) renewal. Start on trial, then continue paid.",
+    body: "Renewal every 28 or 7 days depending on the plan. Confirm final terms at signup.",
   },
 ];
 
@@ -488,16 +488,12 @@ function PlanCard({ plan, index }: { plan: BlackPlan; index: number }) {
           )}
         >
           <Gift className="h-3.5 w-3.5" />
-          {plan.trialDays}-day free trial
+          {plan.trialDays}-day trial
         </div>
       )}
 
       <ul className="space-y-3 mb-8 flex-grow">
         {plan.features.map((feature) => {
-          const isHeading =
-            feature === "Included:" ||
-            feature === "BMS Pro Workshop Online-Only Package $99/month";
-          const isMuted = feature.startsWith("+") && feature.endsWith("more");
           return (
             <li key={feature} className="flex items-start gap-3">
               <Check
@@ -509,22 +505,10 @@ function PlanCard({ plan, index }: { plan: BlackPlan; index: number }) {
               <span
                 className={cn(
                   "font-sans text-sm leading-relaxed",
-                  plan.popular ? "text-white/80" : "text-muted-foreground",
-                  isHeading && (plan.popular ? "font-semibold text-white" : "font-semibold text-foreground"),
-                  isMuted && (plan.popular ? "text-white/50" : "text-muted-foreground/80")
+                  plan.popular ? "text-white/80" : "text-muted-foreground"
                 )}
               >
-                {feature.startsWith("For only $99 per month") ? (
-                  <>
-                    For only{" "}
-                    <span className={cn("font-semibold", plan.popular ? "text-white" : "text-foreground")}>
-                      $99 per month
-                    </span>
-                    {feature.slice("For only $99 per month".length)}
-                  </>
-                ) : (
-                  feature
-                )}
+                {feature}
               </span>
             </li>
           );

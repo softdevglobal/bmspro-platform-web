@@ -1,6 +1,7 @@
 /**
  * BMS Pro Workshop subscription plans for the portfolio pricing showcase.
- * Sourced from live public packages (black.bmspros.com.au).
+ * Snapshot of the active public catalogue (black.bmspros.com.au /api/packages/public), verified 2027-01-01.
+ * Run npm run check:pricing to detect drift.
  * Swap or extend via BlackPricingSection `plans` prop when Firestore sync is wired.
  */
 
@@ -13,6 +14,8 @@ export interface BlackPlan {
   /** Short positioning line shown under the plan name */
   description: string;
   /** Display price, e.g. "AU$99/28-day" */
+  price: number;
+  validityDays: number;
   priceLabel: string;
   /** Human billing line, e.g. "Monthly • 28-day renewal" */
   billingLabel: string;
@@ -40,46 +43,56 @@ const LIVE_SUBSCRIBE_URL = "https://black.bmspros.com.au";
 /** Active public plans for BMS Pro Workshop */
 export const BLACK_PLANS: BlackPlan[] = [
   {
-    planKey: "PRO_WORKSHOP_ONLINE",
-    name: "PRO Workshop online booking",
-    description: "",
-    priceLabel: "AU$99/28-day",
-    billingLabel: "Monthly • 28-day renewal",
-    branches: 1,
-    staff: 5,
-    features: [
-      "BMS Pro Workshop Online-Only Package $99/month",
-      "Give your mechanic workshop a professional online booking system without paying for a receptionist.",
-      "For only $99 per month, your workshop gets a simple online system where customers can book services 24/7, receive SMS confirmations and reminders, and stay updated throughout the job process.",
-      "This package is ideal for workshops that want to reduce missed calls, organise bookings better, and give customers a smoother experience while still managing the work themselves.",
-      "Included:",
-      "+17 more",
+    "planKey": "PRO WORK ONLINE",
+    "name": "PRO Workshop online booking",
+    "description": "Online booking and workshop software.",
+    "price": 99,
+    "priceLabel": "AU$99/28-day",
+    "billingLabel": "Renews every 28 days",
+    "validityDays": 28,
+    "branches": 1,
+    "staff": 5,
+    "features": [
+      "24/7 online booking form",
+      "Customer booking confirmation SMS",
+      "Appointment reminder SMS",
+      "Job request management",
+      "Customer and vehicle details capture",
+      "Additional work request SMS",
+      "Pickup-ready SMS",
+      "Google review request SMS",
+      "Basic staff scheduling and attendance",
+      "Extra SMS available as top-up",
+      "100 SMS included",
+      "No receptionist included"
     ],
-    popular: true,
-    trialDays: 28,
-    billingCycle: "monthly",
-    ctaLabel: "Subscribe",
-    ctaHref: LIVE_SUBSCRIBE_URL,
+    "popular": true,
+    "trialDays": 28,
+    "billingCycle": "monthly",
+    "ctaLabel": "View plan & sign up",
+    "ctaHref": "https://black.bmspros.com.au"
   },
   {
-    planKey: "MECHANIC_PRO_FRONT_DESK",
-    name: "Mechanic Pro Front Desk",
-    description: "",
-    priceLabel: "AU$399/7-day",
-    billingLabel: "Weekly • 7-day renewal",
-    branches: 1,
-    staff: 5,
-    features: [
+    "planKey": "WEEK",
+    "name": "Mechanic Pro Front Desk",
+    "description": "Receptionist service and workshop software.",
+    "price": 399,
+    "priceLabel": "AU$399/7-day",
+    "billingLabel": "Renews every 7 days",
+    "validityDays": 7,
+    "branches": 1,
+    "staff": 5,
+    "features": [
       "Mechanic Pro Front Desk includes both the receptionist service and the workshop software.",
-      "We answer your calls when you're busy, make bookings, get additional work approvals while the vehicle is on the hoist, call customers for pickup, and give you software to track bookings, staff attendance, approvals, customer notes, and daily activity.",
-      "You stay on the tools we handle the front desk and give you the system to manage it.",
+      "We answer your calls when you’re busy, make bookings, get additional work approvals while the vehicle is on the hoist, call customers for pickup, and give you software to track bookings, staff attendance, approvals, customer notes, and daily activity.",
+      "You stay on the tools — we handle the front desk and give you the system to manage it."
     ],
-    popular: false,
-    trialDays: 14,
-    billingCycle: "weekly",
-    ctaLabel: "Subscribe",
-    ctaHref: LIVE_SUBSCRIBE_URL,
-  },
+    "popular": false,
+    "trialDays": 14,
+    "billingCycle": "weekly",
+    "ctaLabel": "View plan & sign up",
+    "ctaHref": "https://black.bmspros.com.au"
+  }
 ];
 
 /** @deprecated Use BLACK_PLANS - kept as alias for earlier scaffold imports */
