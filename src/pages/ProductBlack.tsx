@@ -5,6 +5,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
+import { BLACK_PLANS } from "@/lib/blackPlans";
+import { catalogueOfferRange } from "@/lib/structuredData";
 import { BlackPricingSection } from "@/components/pricing/BlackPricingSection";
 import { ScrollPage, ScrollReveal } from "@/components/motion/ScrollReveal";
 import { AnimateBars, AnimateCount, AnimateProgress, AnimateVisual, MarqueeStrip, PhoneMockup } from "@/components/motion/AnimateVisual";
@@ -272,10 +274,7 @@ const ProductBlack = () => {
             "Manage bookings, customer details, vehicle information, workshop schedules and service updates from one place.",
           path: "/products/black",
           imagePath: "/products/black/hero.jpg",
-          // From BLACK_PLANS: AU$99/28-day … AU$399/7-day
-          lowPrice: 99,
-          highPrice: 399,
-          offerCount: 2,
+          ...catalogueOfferRange(BLACK_PLANS),
         })}
       />
 
@@ -855,12 +854,12 @@ const ProductBlack = () => {
                   onClick={() =>
                     trackCtaClick(
                       "product_workshop",
-                      "Start Free Trial",
+                      "View plans & sign up",
                       "https://black.bmspros.com.au/login"
                     )
                   }
                 >
-                  Start Free Trial
+                  View plans & sign up
                   <ArrowRight className="h-4 w-4" />
                 </a>
               </Button>
@@ -1155,12 +1154,12 @@ const ProductBlack = () => {
                   onClick={() =>
                     trackCtaClick(
                       "product_workshop_footer",
-                      "Start My Free Trial",
+                      "View plans & sign up",
                       "https://black.bmspros.com.au/login"
                     )
                   }
                 >
-                  Start My Free Trial
+                  View plans & sign up
                   <span className="sr-only"> (opens in a new tab)</span>
                 </a>
               </Button>

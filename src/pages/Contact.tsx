@@ -228,9 +228,9 @@ const Contact = () => {
                 <div className="inline-flex items-start sm:items-center gap-2.5 max-w-lg rounded-2xl border border-white/25 bg-white/10 backdrop-blur-md px-4 py-3 text-left">
                   <ShieldCheck className="h-5 w-5 text-teal shrink-0 mt-0.5 sm:mt-0" />
                   <p className="text-sm font-semibold text-white leading-snug">
-                    100% Real Human Receptionists.{" "}
+                    Business software and AI-assisted tools.{" "}
                     <span className="text-white/70 font-medium">
-                      No AI Voicebots. No Frustrated Clients.
+                      Ask about the reception and automation options available for your product and plan.
                     </span>
                   </p>
                 </div>

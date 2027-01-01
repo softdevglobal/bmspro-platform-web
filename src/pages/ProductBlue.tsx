@@ -5,6 +5,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
+import { BLUE_PLANS } from "@/lib/bluePlans";
+import { catalogueOfferRange } from "@/lib/structuredData";
 import { BluePricingSection } from "@/components/pricing/BluePricingSection";
 import { ScrollPage, ScrollReveal } from "@/components/motion/ScrollReveal";
 import { AnimateBars, AnimateCount, AnimateProgress, AnimateVisual, MarqueeStrip } from "@/components/motion/AnimateVisual";
@@ -126,7 +128,7 @@ const FAQS = [
     items: [
       {
         q: "Can I sign up without booking a demonstration?",
-        a: "Yes. You can create an account and explore BMS Pro Trade through the free trial.",
+        a: "Yes. You can create an account and explore BMS Pro Trade and confirm the trial available for the plan at signup.",
       },
       {
         q: "Can customers book any time they want?",
@@ -243,9 +245,7 @@ const ProductBlue = () => {
             "Keep enquiries, quotes, jobs, staff, subcontractors and invoices connected from the first customer call through to final payment.",
           path: "/products/blue",
           imagePath: "/products/blue/hero.jpg",
-          // From BLUE_PLANS: AU$99/28-day
-          lowPrice: 99,
-          offerCount: 1,
+          ...catalogueOfferRange(BLUE_PLANS),
         })}
       />
 
@@ -844,12 +844,12 @@ const ProductBlue = () => {
                 onClick={() =>
                   trackCtaClick(
                     "product_trade",
-                    "Start Free Trial",
+                    "View plans & sign up",
                     "https://trade.bmspros.com.au/login"
                   )
                 }
               >
-                Start Free Trial
+                View plans & sign up
                 <ArrowRight className="h-4 w-4" />
               </a>
             </Button>
@@ -1126,12 +1126,12 @@ const ProductBlue = () => {
                 onClick={() =>
                   trackCtaClick(
                     "product_trade_footer",
-                    "Start My Free Trial",
+                    "View plans & sign up",
                     "https://trade.bmspros.com.au/login"
                   )
                 }
               >
-                Start My Free Trial
+                View plans & sign up
                 <span className="sr-only"> (opens in a new tab)</span>
               </a>
             </Button>

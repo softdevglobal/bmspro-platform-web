@@ -80,6 +80,15 @@ export function faqPageSchema(faqs: FaqItem[]) {
   };
 }
 
+/** Derive the published offer range from the same plan cards. */
+export function catalogueOfferRange(plans: readonly { price: number }[]) {
+  if (!plans.length || plans.some((plan) => !Number.isFinite(plan.price) || plan.price <= 0)) {
+    throw new Error("Cannot generate offers for an empty or invalid catalogue");
+  }
+  const amounts = plans.map((plan) => plan.price);
+  return { lowPrice: Math.min(...amounts), highPrice: Math.max(...amounts), offerCount: plans.length };
+}
+
 type ProductSchemaInput = {
   name: string;
   description: string;
