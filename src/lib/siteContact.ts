@@ -1,10 +1,10 @@
 /** Public contact details for this marketing site - keep footer, contact page, and schema in sync. */
 export const SITE_CONTACT_EMAIL = "info@bmspros.com.au";
 
-export const SITE_PHONE_DISPLAY = "03 8797 3795";
-export const SITE_PHONE_TEL = "0387973795";
+export const SITE_PHONE_DISPLAY = "03 5911 1402";
+export const SITE_PHONE_TEL = "0359111402";
 /** E.164 for structured data */
-export const SITE_PHONE_E164 = "+61387973795";
+export const SITE_PHONE_E164 = "+61359111402";
 
 export const SITE_STREET_ADDRESS = "12 Stelvio Close";
 export const SITE_ADDRESS_LOCALITY = "Lynbrook";
